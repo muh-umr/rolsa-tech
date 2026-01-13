@@ -1,0 +1,122 @@
+body{
+    background-color: rgb(255, 255, 255);
+}
+.parent{
+    margin: 0 27% 3% 27%;
+
+
+}
+
+.top-head{
+    background-color: #079827;
+    color: rgb(255, 255, 255);
+    font-size: 20.5px;
+    padding: 45px;
+}
+
+
+.top-head h1{
+    margin: 1% 29% -1% 29%;
+}
+
+
+
+.g-e span{
+    background-color: aquamarine;
+    border-radius: 9999px;
+    color: #064313;
+    padding: 6px 10px;
+    font-weight: bold;
+    margin-right: 7%;
+
+    
+    
+}
+
+.g-e{
+    display: flex;
+    gap: 5px;
+    
+    
+    
+}
+.g-e-date {
+    display: flex;
+    align-items: center;
+    gap: 50%;
+    margin-top: 5%;
+    color: #00261D;
+    
+}
+
+
+
+
+
+
+.g-e-date p{
+    margin: 0;
+    text-align: left;
+    text-align: end;
+    font-size: 15px;
+
+    
+}
+
+
+.article {
+    display: flex;               /* makes container a flexbox */
+    align-items: center;         /* vertical centering */
+    justify-content: center;     /* horizontal centering */
+    border-radius: 9999px;
+    margin: 20px 0 100px 0;
+    border: 2px solid black;
+    height: 41px;                /* set a height for vertical centering */
+    width: 150px;    
+                /* optional width */
+
+
+}
+
+.article a {
+    text-decoration: none;
+    color: black;
+    font-weight: 600;
+    
+}
+
+
+
+
+.main-content p{
+    opacity: 55%;
+
+
+}
+
+h3 {
+    font-size: x-large;
+}
+
+.first-p{
+    opacity: 60%;
+    
+}
+
+ol > li .li-heading{
+    font-size: x-large;
+    font-weight: 900;
+    margin: 5% 0 0 0;
+} 
+
+ol > li::marker {
+    font-size: x-large;       
+    font-weight: 900;    
+        
+}
+.images{
+      width: 769px;
+      height: auto;
+      border-radius: 8px;
+}
+

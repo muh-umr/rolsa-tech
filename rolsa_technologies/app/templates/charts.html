@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %} Charts {% endblock %}
+{% block content %}
+<h3>Overall Carbon Footprints of All Users</h3>
+<canvas id="historyChart" width="300" height="100"></canvas>
+<script>
+const ctx = document.getElementById('historyChart');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: {{ labels|tojson }},
+        datasets: [{
+            label: 'Total CO2 Emissions (kg)',
+            data: {{ values|tojson }},
+            borderColor: 'black'
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: { 
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+
+
+{% endblock %}
+

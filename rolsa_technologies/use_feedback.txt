@@ -1,0 +1,5 @@
+{'timestamp': '2026-01-05 11:18:11.437180', 'ease_of_use': '1', 'suggestions': 'Testing'}
+{'timestamp': '2026-01-05 12:19:44.868629', 'ease_of_use': '1', 'suggestions': 'test'}
+{'timestamp': '2026-01-05 13:24:17.409875', 'ease_of_use': '1', 'suggestions': 'Better UX, accessbility'}
+{'timestamp': '2026-01-05 13:24:44.749634', 'ease_of_use': '4', 'suggestions': 'accessbility'}
+{'timestamp': '2026-01-05 13:36:56.897881', 'ease_of_use': '2', 'suggestions': 'accessbility'}

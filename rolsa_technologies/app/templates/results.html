@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %} Dashboard{% endblock %}
+{% block content %}
+
+<h3 class="text-center mt-4">Your Carbon Footprint Results </h3>
+
+
+<!-- Added result container -->
+
+<div class="reult-container">
+    <p class="total">
+        Total monthly CO2 emissions: <strong>{{ total }} kg</strong>
+    </p>
+
+<!-- Added a wrapper for the chart -->
+
+<div class="chart-container">
+    <canvas id="emissionChart"></canvas>
+</div>
+
+
+<h5 class="mt-4">Suggestions:</h5>
+<ul class="suggestions-list">
+    {% for s in suggestions %}
+    <li>{{ s }}</li>
+    {% endfor %}
+
+</ul>
+
+<a href="/calculator" class="btn btn-secondary mt-3">Back</a>
+</div>
+
+<script>
+const ctx = document.getElementById('emissionChart');  // match the canvas ID
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['Electricity', 'Fuel', 'Transport'],
+        datasets: [{
+            data: [{{ electricity_emissions }}, {{ fuel_emissions }}, {{ driving_emissions }}],
+            backgroundColor: ['green', 'blue', 'orange']
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            title: {
+                display: true,
+                text: 'Emission Breakdown'
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

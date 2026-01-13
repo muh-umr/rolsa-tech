@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+{% if current_user.is_authenticated %}
+
+<nav>
+    <a href="{{ url_for('logout') }}">Logout</a>
+    <a href="{{ url_for('schedule') }}">Schedule</a>
+
+    <li><a href="{{ url_for('results') }}">Results</a></li>
+</nav>
+
+<h3 style="text-align: center;">{{ current_user.name }}'s Dashboard</h3>
+
+{% if values %}
+<canvas id="historyChart" width="300" height="100"></canvas>
+
+<script>
+    const ctx = document.getElementById('historyChart');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: {{ labels | tojson }},
+            datasets: [{
+                label: 'CO2 Emissions (kg)',
+                data: {{ values | tojson }},
+                borderColor: 'black',
+                backgroundColor: 'white',
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Your Carbon Footprint Over Time'
+                }
+            }
+        }
+    });
+</script>
+
+{% else %}
+<p style="text-align: center;">You have no recorded carbon footprints yet.</p>
+{% endif %}
+
+{% else %}
+<p style="text-align: center;">Please <a href="{{ url_for('login') }}">log in</a> to view your dashboard.</p>
+{% endif %}
+
+{% endblock %}

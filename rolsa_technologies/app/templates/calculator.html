@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{%block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename= 'bootstrap.min.css') }}"/>
+{% endblock %} 
+{% block title %} Dashboard{% endblock %}
+{% block content %}
+
+<h3>Carbon Footprint Calculator</h3>
+
+<div class="container-page">
+    <form action="/calculate" method="post">
+
+        <label>Electricity usage (kwh/month): </label>
+        <input type="number" step="0.1" name="electricity" placeholder="Enter electricity" required>
+
+
+        <label>Fuel consumption (litres/month): </label>
+        <input type="number" name="fuel" step="0.1" placeholder="Enter fuel" required>
+
+
+        <label> Distance driven (km/month): </label>
+        <input type="number" step="0.1" name="distance" placeholder="Enter distance" required>
+
+
+        <label>Do you have solar panels installed</label>
+  
+        <select name="solar" class="form-control">
+            <option value="yes">YES</option>
+            <option value="no">NO</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">Calculate</button>
+        
+    </form>
+
+
+
+</div>
+
+{% endblock %}

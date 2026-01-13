@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us{% endblock %}
+{% block content %}
+
+
+
+    
+    
+    <form action="server url" method="post">
+        <fieldset>
+            <h2>Contact Us</h2>
+            <!-- <legend>Personal Details</legend> -->
+            <label for="text" id="name">Name</label><br>
+            <input type="text" name="name" id="name" placeholder="First and last name" ><br><br>
+    
+            <label for="email" id="email">Email</label><br>
+            <input type="email" name="email" id="email" required ><br><br>
+
+            <label>Message</label><br>
+            <textarea rows="3" cols="" class="inputMessage" id="message" maxlength="999" style="resize:none" placeholder="Type your message here!"></textarea><br><br>
+        
+
+            <button>Contact Us</button>
+
+
+        
+        </fieldset><br>
+            
+      
+        
+        </form>
+
+{% endblock %}

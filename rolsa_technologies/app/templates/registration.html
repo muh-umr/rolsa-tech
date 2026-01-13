@@ -1,0 +1,47 @@
+{% extends "base.html" %} {% block title %} Registration {% endblock %}
+
+
+{%block extra_css%} <link rel="stylesheet" href="{{ url_for('static', filename= 'css/login.css') }}" /> {% endblock %} 
+{% block content %}
+    
+
+
+
+
+
+     <form action="{{url_for('add_user')}}" method="post">
+        <fieldset>
+            <h2>Create account</h2>
+            <!-- <legend>Personal Details</legend> -->
+             <p>All fields are required</p>
+             <div class="top-text">
+                <label for="name"> Your name: </label>
+                <input type="text" id="name" name="name" placeholder="First and last name" required>          
+                <label for="email" id="email" >Email</label>
+                <input type="email" name="email" id="email" required>
+                </div>
+                <div class="top-text Password">
+                <label for="password" id="password">Password</label>
+                <input type="password" name="password" id="password" placeholder="At least six characters" required>
+                <label for="re-password" id="re-password">Re-enter Password</label>
+                <input type="password" name="password" id="password">
+                </div>
+
+            <button class="button">Continue</button>
+            <div class="bottom-text">
+
+            <p>Already have an account? <a href="{{( url_for('login'))}}">Sign in </a></p>
+            </div>
+            
+
+
+        
+        </fieldset><br>
+            
+      
+        
+        </form>
+
+{% endblock %}
+
+

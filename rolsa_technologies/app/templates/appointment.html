@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Make an appointment{% endblock %}
+{% block content %}
+
+
+
+    
+    
+    <form action="/schedule" method="post">
+        <fieldset>
+            <h2>Schedule a Consultation or Installation</h2>
+            <!-- <legend>Personal Details</legend> -->
+        <label for="service">Service type: </label>
+        <select name="service" class="form-control" required>
+            
+            <option selected value="">Please select</option>
+            <option value="consult">Consult</option>
+            <option value="install">install</option>
+        </select>
+
+
+            <label for="date" id="date">Select Date:</label>
+            <input type="date" name="date" id="date" placeholder="Choose a date" required>
+    
+            <label for="time" id="time">Select Time:</label>
+            <input type="time" name="time" id="time" required>
+
+            <label>Additional Notes (optional)</label>
+            <textarea rows="3" cols="" class="inputMessage" id="message" name="message"maxlength="999" style="resize:none" placeholder="Type your message here!"></textarea>
+    
+
+            <button type="submit">Contact Us</button>
+
+
+        
+        </fieldset><br>
+            
+      
+        
+        </form>
+
+{% endblock %}

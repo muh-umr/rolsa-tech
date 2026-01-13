@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Schedule{% endblock %}
+{% block content %}
+  
+
+
+    
+    
+    <form action="server url" method="post">
+        <fieldset>
+            <h2>Schedule Consultation Or Installation</h2>
+            <!-- <legend>Personal Details</legend> -->
+             <p>All fields are required</p>
+            <label for="name"> Your name: </label><br>
+            <input type="text" id="name" name="name" placeholder="First and last name" required><br><br>            
+            <label for="email" id="email" >Email</label><br>
+            <input type="email" name="email" id="email" required ><br><br>
+            <select name="cons-ins" id="cons-ins"><br><br>
+                <option value=" " disabled selected>Please Select</option>
+                <option value="Consultation">Consultation</option>
+                <option value="Installation">Installation</option>
+            </select><br><br>
+    
+            <label for="date">Please Select the date you are available</label><br>
+            <input type="date" name="date" id="date"><br><br>
+
+            <label for="message">Any Message?</label><br>
+            <textarea name="message" id="message" rows="2" cols=""></textarea><br><br>
+
+            <button>Submit</button>
+
+            
+
+
+        
+        </fieldset><br>
+            
+      
+        
+        </form>
+{% endblock %}

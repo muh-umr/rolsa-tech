@@ -1,0 +1,161 @@
+/* body{
+    background-color: rgb(253, 253, 253);
+}
+
+
+nav{
+    padding:10px;
+    margin-right: 8%;
+    margin-left: 8%;
+}
+nav a {
+    margin: 20px;
+    text-decoration: none;
+    font-style: normal;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+
+
+
+}
+.menu{
+    display: block;
+    margin-left: 8%;
+    margin-top: -35px;
+    
+
+
+}
+
+.menu a {
+  display: inline-block;
+  padding: 10px 15px;    
+  text-decoration: none;
+  color: black;
+  transition: background-color 0.3s, border-radius 0.3s;
+}
+
+a.logo img{
+    margin-top: 10px;
+    margin-left: 1%;
+    
+}
+
+.menu a:hover{
+    background-color: rgb(255, 0, 0);
+    border-radius: 20%;
+    padding: 15px;
+}
+ */
+
+
+html{
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: rgb(255, 255, 255);
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 8%;
+}
+
+.logo{
+  margin: 20px 15% 0px ;
+  
+}
+
+.menu {
+  display: flex;
+  gap: 25px;
+  margin: -55px 15% 20px;
+  /* margin-right: 24%; */
+  
+}
+
+.menu a {
+  text-decoration: none;
+  font-weight: bold;
+  color: black;
+  padding: 10px 15px;
+  border-radius: 20%;
+}
+
+.menu a:hover {
+  background-color: rgb(241, 238, 238);
+
+}
+
+
+main{
+  flex: 1;
+}
+
+footer {
+  width: 100%;
+  border-top: 1px solid rgb(181, 181, 181); 
+  background: white;      /* so text is readable */
+  padding: 10px 0;
+  margin-top: auto;
+}
+
+.footer-content{
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 5%;
+  padding: 20px;
+  margin: 0% 10%;
+  max-width: 80%;
+}
+
+footer section {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+
+
+footer section h3{
+  font-size: 23px;
+  font-weight: bold;
+  color: rgb(41, 180, 99);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+footer p{
+  width: 100%;
+  text-align: center;
+  margin: 0;
+  align-items: center;
+  color: black;
+}
+
+
+footer a{
+  color: black;
+  font-size: 20px;
+  display: block;
+  margin: 17px;
+  
+}
+footer section img{
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 10px;
+}
