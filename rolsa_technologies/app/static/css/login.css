@@ -3,7 +3,7 @@ fieldset {
   width: 300px;
   margin: 20px auto;
   display: block;
-  height: 400px;
+  height: 420px;
   border: none;
   box-shadow: 0 4px 10px rgba(87, 85, 85, 0.1);
   background-color: white;
@@ -15,25 +15,30 @@ fieldset {
 
 h2{
     text-align: center;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
 
 }
 
+
 body{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: #f9f9f9;
 }
 
 .top-text{
-    margin: 23px;
-
+    display: block;
 
 }
+
+
 
 .top-text label{
     display: block;
     width: 87%;
-    margin: 0 auto -10px auto;
+    margin: auto auto auto auto;
     color: gray;
+    padding: 5px;
+    
 
 }
 
@@ -46,13 +51,20 @@ body{
     border-radius: 5px;
 }
 
-.Password{
-    margin-top: -12%;
-}
+
 
 .bottom-text{
     text-align: center;
     margin-top: auto;
+    
+}
+.bottom-text a{
+    color: #0F7219;
+    text-decoration: none;
+    
+}
+.bottom-text a:hover {
+    text-decoration: underline;
 }
 
 .button{
@@ -61,7 +73,7 @@ body{
     padding: 13px 0px ;
     border-radius: 9999px;
     width: 80%;
-    margin: -7% auto 6% auto;
+    margin: 12px auto auto auto;
     border: none;
     color: white;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -74,4 +86,19 @@ body{
     transform: scale(100.1%); /* makes the button look slightly bigger */
     box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3); /* bottom shadow */
 
+}
+
+.error {
+    display: block;
+    background-color:#FFF4F2 ;
+    border: 1px solid #BF1D40;
+    text-align: center;
+    position: relative;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 300px;
+    align-items: center;
+    margin: 10px auto 0 auto;
+    font-weight: 500;
+    color: #BF1D40;
 }

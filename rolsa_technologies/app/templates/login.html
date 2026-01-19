@@ -6,20 +6,24 @@
 {% block content %}
 <form action="{{ url_for('login') }}" method="post">
   <h2>Login to your online account</h2>
+    {% if error %}
+    <p class = "error"> {{error}} </p>
+    {% endif %}
   <fieldset>
     
     <div class="top-text">
-    <label for="email">Email</label><br />
-    <input type="email" name="email" id="email" required /><br /><br />
+    <label for="email">Email</label>
+    <input type="email" name="email" id="email" required />
     </div>
      <div class="top-text Password">
     
 
-    <label for="password">Password</label><br />
-    <input type="password" name="password" id="password" required /><br /><br />
+    <label for="password">Password</label>
+    <input type="password" name="password" id="password" required />
     </div>
 
-    <button class="button">Login</button> <br /><br />
+    <button class="button">Login</button> 
+    
     
     <div class="bottom-text">
     <p>New to Rolsa?</p>
@@ -28,9 +32,7 @@
 </form>
 
 
-{% if error %}
-  <p class = "error"> {{error}} </p>
-{% endif %}
+
 
 
 {% endblock %}
