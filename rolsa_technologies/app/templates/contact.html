@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 
 {% block title %}Contact Us{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}" />
+ {% endblock %}
 {% block content %}
 
 
@@ -8,20 +11,30 @@
     
     
     <form action="server url" method="post">
+        <h2>Contact Us</h2>
         <fieldset>
-            <h2>Contact Us</h2>
+            
             <!-- <legend>Personal Details</legend> -->
-            <label for="text" id="name">Name</label><br>
-            <input type="text" name="name" id="name" placeholder="First and last name" ><br><br>
+             <div class="top-text">
+            <label for="text" id="name">Name</label>
+            <input type="text" name="name" id="name" placeholder="First and last name">
     
-            <label for="email" id="email">Email</label><br>
-            <input type="email" name="email" id="email" required ><br><br>
+            <label for="email" id="email">Email</label>
+            <input type="email" name="email" id="email" required>
 
-            <label>Message</label><br>
-            <textarea rows="3" cols="" class="inputMessage" id="message" maxlength="999" style="resize:none" placeholder="Type your message here!"></textarea><br><br>
+            <label>Message</label>
+            <textarea 
+            rows="4" 
+            class="inputMessage" 
+            id="message" 
+            maxlength="999" 
+            style="resize:none" 
+            placeholder="Type your message here!"
+            ></textarea>
+            </div>
         
 
-            <button>Contact Us</button>
+            <button class="button">Contact Us</button>
 
 
         

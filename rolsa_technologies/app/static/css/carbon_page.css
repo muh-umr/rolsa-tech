@@ -120,3 +120,91 @@ ol > li::marker {
       border-radius: 8px;
 }
 
+
+
+/* Share article - AI */
+
+
+
+
+
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 9999;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.is-open {
+  display: flex;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.modal__panel {
+  position: relative;
+  background: #fff;
+  opacity: 1;
+  width: min(500px, 92vw) ;
+  border-radius: 12px;
+  padding: 18px;
+  height: min(450px, 90vh);
+  
+}
+
+.modal__panel button{
+    background-color: rgb(240, 240, 240);
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 15px;
+
+}
+.modal__panel button:hover{
+    cursor: pointer;
+    
+
+}
+
+.modal__panel h2{
+    color: #079827;
+}
+
+
+.modal__actions {
+  display: grid;
+
+}
+.modal__actions a {
+    margin: 20px;
+    padding: 10px;
+    border-radius: 9999px;
+    color: white;
+    padding: 14px 9px;
+    font-weight: bold;
+    background-color: #00261D;
+    text-decoration: none;
+    text-align: center;
+
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+

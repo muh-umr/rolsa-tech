@@ -1,25 +1,27 @@
 {% extends "base.html" %}
 {%block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename= 'bootstrap.min.css') }}"/>
+<link rel="stylesheet" href="{{ url_for('static', filename= 'css/bootstrap.min.css') }}"/>
 {% endblock %} 
 {% block title %} Dashboard{% endblock %}
 {% block content %}
 
+
 <h3>Carbon Footprint Calculator</h3>
+<p id="responseMsg"></p>
 
 <div class="container-page">
-    <form action="/calculate" method="post">
+    <form action="/calculate" method="post" oninput="return vailidateCalculator()">
 
         <label>Electricity usage (kwh/month): </label>
-        <input type="number" step="0.1" name="electricity" placeholder="Enter electricity" required>
+        <input type="number" step="0.1" name="electricity" id="electricity" placeholder="Enter electricity" required oninput="previewEmissions()">
 
 
         <label>Fuel consumption (litres/month): </label>
-        <input type="number" name="fuel" step="0.1" placeholder="Enter fuel" required>
+        <input type="number" name="fuel" step="0.1" id="fuel" placeholder="Enter fuel" required oninput="previewEmissions()">
 
 
         <label> Distance driven (km/month): </label>
-        <input type="number" step="0.1" name="distance" placeholder="Enter distance" required>
+        <input type="number" step="0.1" name="distance" id="distance" placeholder="Enter distance" required oninput="previewEmissions()">
 
 
         <label>Do you have solar panels installed</label>
@@ -29,11 +31,41 @@
             <option value="no">NO</option>
         </select>
 
-        <button type="submit" class="btn btn-primary">Calculate</button>
+        <button type="submit" class="btn btn-success">Calculate</button>
         
     </form>
+    <script>
+        function vailidateCalculator() {
+            const electricity = document.getElementById("electricity");
+            const fuel = document.getElementById("fuel");
+            const distance = document.getElementById("distance");
+            if (electricity.value < 0 || fuel.value < 0 || distance.value < 0) {
+                alert("The value cannot be negative");
+                electricity.value = "";
+                fuel.value = "";
+                distance.value = "";
 
+                return false;
+        }
+         
+            
+        
+        return true;
+    }
+  
+        function previewEmissions() {
+            const electricity = document.getElementById("electricity").value || 0;
+            const fuel = document.getElementById("fuel").value || 0;
+            const distance = document.getElementById("distance").value || 0; 
+// Tell these values like 0.92 you got them from the gov website - should get from gov website
+            const total = 
+            electricity * 0.92 + 
+            fuel * 2.31 + 
+            distance * 0.12;
 
+            document.getElementById("responseMsg").innerText = "Estimated Emissions: " + total.toFixed(2) + "kg CO2";
+        }
+    </script>
 
 </div>
 

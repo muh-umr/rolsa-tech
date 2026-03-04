@@ -5,6 +5,8 @@ from flask_login import LoginManager, logout_user, login_user, login_required, U
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 from itsdangerous import URLSafeTimedSerializer
+import requests 
+
 
 app = Flask(__name__)
 
@@ -12,6 +14,7 @@ app = Flask(__name__)
 
 # Secret (keep this safe)
 app.secret_key = '70ae88d75f12762c766c34bcda3c806953885c4f9313572c'
+API_BASE = "https://api.carbonintensity.org.uk"
 
 
 s = URLSafeTimedSerializer(app.secret_key)
@@ -285,8 +288,11 @@ def login():
         if user and user.check_password(password):
             login_user(user)
             flash(f"Welcome,  {user.name or user.email}: ")
+            
 
-            return redirect(url_for('dashboard'))
+            next_page = request.args.get('next')
+            return redirect(next_page)
+
         else:
             return render_template('login.html', error = "Invalid username or password")
         
@@ -295,10 +301,10 @@ def login():
 
 # --------------------------------------------------------------------
 @app.route('/logout')
-@login_required
+# @login_required
 def logout():
     logout_user()
-    return redirect(url_for('login'))
+    return redirect(url_for('homepage'))
 
 @app.route('/our_services')
 def services():
@@ -466,6 +472,41 @@ def reset(token):
         return "Password updated"
        
         
+        
+@app.route("/api/v1/live-carbon", methods = ["GET"])
+def live_carbon():
+    # get query param for datatime/date
+    date = request.args.get("date")
+    endpoint = f"/intensity/date/{date}" if date else "/intensity"
+    
+    
+    resp = requests.get(f"{API_BASE}{endpoint}")
+    
+    if resp.status_code != 200:
+        return jsonify({"error": "Failed to fetch data"}),  500
+    
+    
+    raw = resp.json()["data"]
+    
+    labels = []
+    values = []
+    
+    for item in raw:
+        labels.append(item["from"][00:00]) #HH:MM
+        values.append(item["intensity"]["actual"] or item["intensity"]["forecast"])
+        
+    return jsonify({
+        "unit": "gCO2e/kWh",
+        "labels": labels,
+        "values": values,
+        "soruce": "UK National Grid Carbon Intensity API"
+    })
+
+
+
+
+
+
 
 @app.route('/test')
 def test():

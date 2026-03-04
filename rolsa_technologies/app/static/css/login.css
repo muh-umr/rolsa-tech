@@ -35,7 +35,7 @@ body{
 .top-text label{
     display: block;
     width: 87%;
-    margin: auto auto auto auto;
+    margin: auto;
     color: gray;
     padding: 5px;
     
@@ -101,4 +101,16 @@ body{
     margin: 10px auto 0 auto;
     font-weight: 500;
     color: #BF1D40;
+}
+
+/* Text area for contact.html page */
+
+.inputMessage {
+    width: 80%;
+    min-height: 100px;  
+    padding: 10px;
+    font-size: small;
+    margin: 0 auto;
+    display: block;
+  
 }

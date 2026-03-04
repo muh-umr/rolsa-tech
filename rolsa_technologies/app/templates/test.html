@@ -4,8 +4,96 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}" />
  {% endblock %}
 {% block content %}
-<button class="btn btn-primary">Blue button</button>
+<!-- Testing Bootstrap CSS -->
+<!-- <button class="btn btn-primary">Blue button</button>
 <button class="btn btn-danger">Red button</button>
-<button class="btn btn-success btn-lg">Big green button</button>
+<button class="btn btn-success btn-lg">Big green button</button> -->
+
+<h1>Live Grid Carbon Intensity (GB)</h1>
+<label for="">Select date</label>
+<input type="date" id="date">
+<button class="btn btn-danger" onclick="loadChart()">Get Data</button>
+
+<pre id="output"></pre>
+
+
+<canvas id="carbonChart" width="900" height="400"></canvas>
+
+<script>
+
+    // async function getLive() {
+    //     const date = document.getElementById("date").value;
+    //     const url = `/api/v1/live-carbon${date  ? "?date=" + date : ""}`;
+    //     const res = await fetch (url);
+    //     const data = await res.json();
+    //     document.getElementById("output").innerText = JSON.stringify(data, null, 2);
+    // }
+
+
+    let chart;
+
+    async function loadChart() {
+        const date = document.getElementById("date").value;
+        const res = await fetch(`/api/v1/live-carbon?date=${date}`); 
+        const data = await res.json();
+
+        const ctx = document.getElementById("carbonChart").getContext("2d");
+        
+        
+        if (chart) {
+            chart.destroy(); //importan for loading 
+
+
+        }
+
+
+        chart = new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: data.labels,
+                datasets: [{
+                    label: `Carbon Intensity (${data.unit})`,
+                    data: data.values,
+                    borderColor: "green",
+                    background: "rgba(0, 120, 0, 0.1)",
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: "Electricity Grid Carbon Intensity (Government Data)"
+
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => `${ctx.parsed.y} ${data.unit}`
+                        }
+                    }
+
+                },
+                scales: {
+                    y: {
+                        title: {
+                            display: true,
+                            text: data.unit
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: "Time"
+                        }
+                    }
+                }
+            }
+        });
+    }
+</script>
+
 
 {% endblock %}
